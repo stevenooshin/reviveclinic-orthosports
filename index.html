@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revive by OrthoSports x Steve Nooshinfar</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal/Wellness vibe
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                        ortho: '#1e3a8a', // Blue/Medical vibe
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations and Utilities */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hide default cursor on portfolio cards to show custom reaction cursor */
+        .portfolio-card {
+            cursor: none; 
+        }
+
+        /* Custom Hover Follower */
+        #reaction-cursor {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            z-index: 100;
+            opacity: 0;
+        }
+        #reaction-cursor.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #14b8a6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Smooth Image Scale */
+        .img-scale {
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .portfolio-card:hover .img-scale {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Custom Reaction Cursor (Hidden by default, shows on hover) -->
+    <div id="reaction-cursor" class="bg-brand-500 text-white px-4 py-2 rounded-full font-semibold shadow-xl flex items-center gap-2 backdrop-blur-md bg-opacity-90">
+        <i class="fas fa-play"></i> <span id="reaction-text">Watch Reel</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex flex-col">
+                    <span class="font-bold text-xl tracking-tight text-gray-900">Steve Nooshinfar</span>
+                    <span class="text-xs text-brand-500 font-medium">RIYADT AL IBDA FOR PROJECT MANAGEMENT</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#vision" class="text-gray-600 hover:text-brand-500 transition-colors font-medium">The Vision</a>
+                    <a href="#strategy" class="text-gray-600 hover:text-brand-500 transition-colors font-medium">Strategy</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-brand-500 transition-colors font-medium">Portfolio</a>
+                </div>
+                <a href="#contact" class="bg-gray-900 hover:bg-brand-500 text-white px-6 py-2.5 rounded-full transition-colors duration-300 font-medium text-sm">
+                    Let's Talk
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-50 to-blue-50 -z-10"></div>
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-96 h-96 bg-brand-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-up">
+            <span class="text-brand-500 font-semibold tracking-wider uppercase text-sm mb-4 block">A Custom Proposal For</span>
+            <h1 class="text-5xl md:text-7xl font-serif text-gray-900 mb-6 leading-tight">
+                Elevating the Visual <br> Brand of <span class="text-gradient font-bold italic">Revive</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600 mb-10 leading-relaxed">
+                Transforming the digital presence of OrthoSports and Revive through high-end video content, compelling testimonials, and aesthetic storytelling.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#portfolio" class="bg-gray-900 text-white px-8 py-4 rounded-full font-medium hover:bg-brand-500 transition-all duration-300 shadow-lg hover:shadow-brand-500/30 flex items-center justify-center gap-2">
+                    View My Work <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Understanding Your Brand Section -->
+    <section id="vision" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <h2 class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-3">Understanding the Legacy</h2>
+                    <h3 class="text-4xl font-serif text-gray-900 mb-6">25 Years of Excellence.<br>A New Era of Wellness.</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        <strong>OrthoSports Medical Center</strong> has built a 25-year legacy of trust in Dubai, specializing in Orthopedics, Sports Medicine, and Physiotherapy. 
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Now, with the introduction of <strong>Revive by OrthoSports</strong> in Al Wasl and Motor City, the group is expanding into aesthetics, dentistry, OBGYN, genetic testing, and longevity. This transition requires a visual language that honors medical expertise while embracing modern, luxury wellness.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 border-t border-gray-100 pt-8">
+                        <div>
+                            <i class="fas fa-map-marker-alt text-2xl text-brand-500 mb-3"></i>
+                            <h4 class="font-bold text-gray-900">Al Wasl</h4>
+                            <p class="text-sm text-gray-500">Premium Location</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-building text-2xl text-brand-500 mb-3"></i>
+                            <h4 class="font-bold text-gray-900">Motor City</h4>
+                            <p class="text-sm text-gray-500">Detroit Building</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative fade-up hidden lg:block">
+                    <!-- Stylized composition to represent Medical + Aesthetics -->
+                    <div class="absolute inset-0 bg-brand-500 rounded-3xl transform translate-x-4 translate-y-4 opacity-10"></div>
+                    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Clinic aesthetics" class="rounded-3xl shadow-2xl relative z-10 object-cover h-[500px] w-full">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 border border-gray-100">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-brand-500">
+                                <i class="fas fa-star text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Est.</p>
+                                <p class="text-xl font-bold text-gray-900">25+ Years</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Strategy for Revive -->
+    <section id="strategy" class="py-24 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+            <div class="absolute w-[800px] h-[800px] bg-brand-900 rounded-full blur-[120px] -top-96 -right-96 opacity-50"></div>
+            <div class="absolute w-[600px] h-[600px] bg-ortho rounded-full blur-[100px] -bottom-64 -left-64 opacity-50"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <h2 class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-3">The Blueprint</h2>
+                <h3 class="text-4xl font-serif mb-6">Content Strategy for Revive</h3>
+                <p class="text-gray-300">We need to show the transformation, the care, and the luxury of Revive. Here is how my team at RIYADT AL IBDA will achieve this.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Strategy 1 -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/10 transition-colors fade-up">
+                    <div class="w-14 h-14 bg-brand-500/20 rounded-xl flex items-center justify-center text-brand-400 mb-6 text-2xl">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Cinematic Videos</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-quality facility tours of Al Wasl & Motor City, treatment explainers, and day-in-the-life doctor profiles to build immediate digital trust.</p>
+                </div>
+                <!-- Strategy 2 -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/10 transition-colors fade-up" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-brand-500/20 rounded-xl flex items-center justify-center text-brand-400 mb-6 text-2xl">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Emotional Testimonials</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Documenting patient journeys. From orthopedics recovery to aesthetic enhancements, real stories drive the highest conversion rates.</p>
+                </div>
+                <!-- Strategy 3 -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/10 transition-colors fade-up" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-brand-500/20 rounded-xl flex items-center justify-center text-brand-400 mb-6 text-2xl">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Before & After Showcases</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Creative, respectful, and striking visual comparisons for dentistry, aesthetics, and wellness treatments formatted perfectly for Instagram.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 fade-up">
+                <div class="max-w-2xl">
+                    <h2 class="text-sm font-bold text-brand-500 tracking-widest uppercase mb-3">Showcase</h2>
+                    <h3 class="text-4xl font-serif text-gray-900">Featured Work & Capabilities</h3>
+                    <p class="mt-4 text-gray-600">Hover over the thumbnails below to experience the interactive showcase. My experience spans across luxury real estate, YouTube content, and clinical aesthetics.</p>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Portfolio Item 1: Frax Laser (Aesthetics) -->
+                <a href="https://youtu.be/l9Hlpz1qeAk" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video">
+                    <img src="https://img.youtube.com/vi/l9Hlpz1qeAk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/l9Hlpz1qeAk/hqdefault.jpg';" alt="Frax Laser" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Clinic Content</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Frax Laser Treatment</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Showcasing high-end medical procedures.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 2: Hydrafacial (Shorts) -->
+                <a href="https://youtube.com/shorts/pK3U5q9Zh2U" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Short" style="transition-delay: 100ms;">
+                    <img src="https://img.youtube.com/vi/pK3U5q9Zh2U/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/pK3U5q9Zh2U/hqdefault.jpg';" alt="Hydrafacial" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Aesthetics</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Hydrafacial Reel</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Engaging vertical content for social media.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 3: Prop AI 1 -->
+                <a href="https://youtu.be/H7Z9T0_7KaI" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 200ms;">
+                    <img src="https://img.youtube.com/vi/H7Z9T0_7KaI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/H7Z9T0_7KaI/hqdefault.jpg';" alt="Prop AI Real Estate" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Real Estate</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Prop AI</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Dynamic real estate showcases.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 4: Prop AI 2 -->
+                <a href="https://youtu.be/ucz9OlvG2Ys" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 300ms;">
+                    <img src="https://img.youtube.com/vi/ucz9OlvG2Ys/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/ucz9OlvG2Ys/hqdefault.jpg';" alt="Prop AI Real Estate" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Real Estate</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Prop AI</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Cinematic property visuals.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 5: Prop AI 3 -->
+                <a href="https://youtu.be/YFNEUWUVgA4" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 400ms;">
+                    <img src="https://img.youtube.com/vi/YFNEUWUVgA4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/YFNEUWUVgA4/hqdefault.jpg';" alt="Prop AI Real Estate" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Real Estate</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Prop AI</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">High-end real estate videography.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 6: Dubizzle -->
+                <a href="https://youtu.be/t8oOzV3pfDQ" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 500ms;">
+                    <img src="https://img.youtube.com/vi/t8oOzV3pfDQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/t8oOzV3pfDQ/hqdefault.jpg';" alt="Dubizzle" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Commercial</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Dubizzle Campaign</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">High-retention commercial production.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 7: Animation - VFX -->
+                <a href="https://youtu.be/BdnEC-W6mUs" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 600ms;">
+                    <img src="https://img.youtube.com/vi/BdnEC-W6mUs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/BdnEC-W6mUs/hqdefault.jpg';" alt="Animation VFX" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">VFX & Animation</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Visual Effects Showcase</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Advanced post-production capabilities.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 8: Mario -->
+                <a href="https://youtu.be/yNHKiUvuTh4" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 700ms;">
+                    <img src="https://img.youtube.com/vi/yNHKiUvuTh4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/yNHKiUvuTh4/hqdefault.jpg';" alt="Mario" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Creative</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">Mario Project</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Engaging, creative video editing.</p>
+                    </div>
+                </a>
+
+                <!-- Portfolio Item 9: UAE TSS -->
+                <a href="https://youtu.be/dgUACuGZELE" target="_blank" class="portfolio-card relative overflow-hidden rounded-2xl group bg-black aspect-[4/3] fade-up shadow-lg block" data-reaction="Watch Video" style="transition-delay: 800ms;">
+                    <img src="https://img.youtube.com/vi/dgUACuGZELE/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/dgUACuGZELE/hqdefault.jpg';" alt="UAE TSS" class="img-scale absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-brand-400 text-xs font-bold uppercase tracking-wider mb-2 block">Event / Commercial</span>
+                        <h4 class="text-white text-2xl font-serif mb-2">UAE TSS</h4>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">High-energy coverage and commercial production.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer id="contact" class="bg-gray-900 border-t border-white/10 pt-20 pb-10 text-center">
+        <div class="max-w-4xl mx-auto px-4 fade-up">
+            <h2 class="text-3xl md:text-5xl font-serif text-white mb-6">Let's Create Something <span class="italic text-brand-400">Exceptional</span></h2>
+            <p class="text-gray-400 mb-10 text-lg">
+                Ready to elevate the content for Revive by OrthoSports? Let's meet to discuss timelines, content pillars, and production days at the Al Wasl or Motor City locations.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="mailto:Steve.nooshinfar@gmail.com" class="inline-flex items-center gap-3 bg-brand-500 hover:bg-white hover:text-gray-900 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 text-lg shadow-lg shadow-brand-500/20 w-full sm:w-auto justify-center">
+                    <i class="fas fa-envelope"></i> Email Me
+                </a>
+                <a href="https://wa.me/971562450103" target="_blank" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-white hover:text-[#25D366] text-white px-8 py-4 rounded-full font-bold transition-all duration-300 text-lg shadow-lg shadow-[#25D366]/20 w-full sm:w-auto justify-center">
+                    <i class="fab fa-whatsapp text-xl"></i> +971 56 245 0103
+                </a>
+            </div>
+            
+            <div class="mt-20 pt-8 border-t border-white/10 flex flex-col items-center">
+                <p class="text-gray-500 text-sm font-medium">Prepared by:</p>
+                <h4 class="text-white font-bold tracking-wide mt-1">Steve Nooshinfar</h4>
+                <p class="text-gray-600 text-xs mt-1 uppercase tracking-widest">RIYADT AL IBDA FOR PROJECT MANAGEMENT SERVICES CO. L.L.C</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for animations and hover effects -->
+    <script>
+        // Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Creative Reaction Cursor Logic
+        const cursor = document.getElementById('reaction-cursor');
+        const cursorText = document.getElementById('reaction-text');
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+        let isHovering = false;
+
+        // Move cursor with mouse
+        document.addEventListener('mousemove', (e) => {
+            if (isHovering) {
+                // Add a slight delay using transform for smooth tracking
+                cursor.style.top = e.clientY + 'px';
+                cursor.style.left = e.clientX + 'px';
+            }
+        });
+
+        // Handle entering/leaving cards
+        portfolioCards.forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                isHovering = true;
+                const reaction = card.getAttribute('data-reaction');
+                cursorText.innerText = reaction;
+                
+                // Change icon based on text
+                const icon = cursor.querySelector('i');
+                if(reaction.includes('Play') || reaction.includes('Watch')) {
+                    icon.className = 'fas fa-play';
+                } else if(reaction.includes('Photo') || reaction.includes('Case') || reaction.includes('Results')) {
+                    icon.className = 'fas fa-eye';
+                }
+
+                cursor.style.top = e.clientY + 'px';
+                cursor.style.left = e.clientX + 'px';
+                cursor.classList.add('active');
+            });
+
+            card.addEventListener('mouseleave', () => {
+                isHovering = false;
+                cursor.classList.remove('active');
+            });
+            
+            // 3D Tilt Effect on Vanilla JS
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; // x position within the element
+                const y = e.clientY - rect.top;  // y position within the element
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Max rotation 10deg
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.zIndex = "10";
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.style.zIndex = "1";
+                // Add smooth transition back
+                card.style.transition = "transform 0.5s ease";
+                setTimeout(() => {
+                    card.style.transition = ""; // remove inline transition to restore CSS hover defaults
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
